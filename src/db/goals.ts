@@ -1,5 +1,5 @@
-import { validateAllocation } from '../engine/earmarks';
 import { isISODate, type ISODate } from '../engine/dates';
+import { validateAllocation } from '../engine/earmarks';
 import { getAccount } from './accounts';
 import { assert, type Db } from './Db';
 import { earmarkedOn } from './earmarks';
@@ -126,11 +126,6 @@ export async function goalAllocations(db: Db, goalId: number): Promise<{ account
   return rows.map((r) => ({ accountId: r.account_id, accountName: r.name, amount: r.net }));
 }
 
-/**
- * Sets money aside for a goal (positive) or releases it (negative). The money stays in the account;
- * Stash just remembers it is reserved. An account can never have more earmarked than it holds.
- * Returns the goal's new saved total.
- */
 export async function allocateToGoal(db: Db, goalId: number, accountId: number, amount: Minor, date: ISODate): Promise<Minor> {
   return db.transaction(async (tx) => {
     const goal = await getGoal(tx, goalId);

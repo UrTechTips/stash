@@ -41,7 +41,16 @@ export default function Home() {
 
   const { data: s } = useQuery((db) => loadSettings(db));
 
-  if (!data) return <Screen><View /></Screen>;
+  if (!data) {
+        console.log("[boot] data not loaded yet");
+        return (
+        <Screen>
+          <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ color: '#000' }}>Loading...</Text>
+          </View>
+        </Screen>
+      );
+  }
   const { ctx, goal, recent } = data;
   const a = ctx.allowance;
 

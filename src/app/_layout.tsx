@@ -2,30 +2,33 @@ import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
 import { Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fonts/manrope';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
+import { Text, View } from 'react-native';
 import { AppProvider, useQuery } from '../app-state/AppProvider';
 import { useReminderSync } from '../app-state/useReminderSync';
 import { LockGate } from '../components/LockGate';
 import { loadSettings } from '../db/settings';
 import { sendNotificationNow, setupNotificationClickListener, setupNotifications } from '../platform/notifications';
 import { needsOnboarding } from '../services/bootstrap';
-import { checkForUpdate, downloadAndInstallUpdate } from '../services/updater';
+import { checkForUpdate } from '../services/updater';
 import { ThemeProvider, useTheme } from '../theme/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync();
 setupNotifications();
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const router = useRouter();
+  const [fontsLoaded, fontError] = useFonts({
     Fraunces_600SemiBold,
     Manrope_500Medium,
     Manrope_600SemiBold,
     Manrope_700Bold,
     Manrope_800ExtraBold,
   });
+  console.log('[boot] fonts', { fontsLoaded, fontError });
 
   useEffect(() => {
     if (fontsLoaded) SplashScreen.hideAsync();
@@ -38,13 +41,7 @@ export default function RootLayout() {
       console.log('Notification tapped with data:', data);
 
       if (data?.type === 'update' && data?.update) {
-        await downloadAndInstallUpdate(
-          data.update as Parameters<typeof downloadAndInstallUpdate>[0],
-          (downloadProgress) => {
-            const progress = downloadProgress.totalBytesWritten / downloadProgress.totalBytesExpectedToWrite;
-            console.log(`Download progress: ${(progress * 100).toFixed(2)}%`);
-          }
-        );
+        router.push({'pathname': '/update', 'params': { 'update': JSON.stringify(data.update) }});
       }
     };
 
@@ -72,6 +69,8 @@ export default function RootLayout() {
 
 function ThemedApp() {
   const { data: settings } = useQuery((db) => loadSettings(db));
+  console.log('[boot] settings', settings);
+
   const hasCheckedUpdates = useRef(false);
 
   // Check updates inside AppProvider context once automaticUpdates setting is known
@@ -111,8 +110,9 @@ function ThemedApp() {
 function Shell() {
   const { colors, isDark } = useTheme();
   const { data: needsSetup } = useQuery((db) => needsOnboarding(db));
+  console.log('[boot] needsSetup', needsSetup);
   useReminderSync();
-  if (needsSetup === undefined) return null;
+  if (needsSetup === undefined) return <Debug label="checking onboarding" />;
 
   return (
     <>
@@ -136,5 +136,13 @@ function Shell() {
         </Stack.Protected>
       </Stack>
     </>
+  );
+}
+
+export function Debug({ label }: { label: string }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: '#000' }}>{label}</Text>
+    </View>
   );
 }

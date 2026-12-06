@@ -42,7 +42,6 @@ export interface TxInput {
   amount: Minor;
   date: ISODate;
   accountId: number;
-  /** Transfers only. */
   toAccountId?: number | null;
   categoryId?: number | null;
   note?: string;
