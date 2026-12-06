@@ -1,3 +1,4 @@
+import { useUpdate } from '@/app-state/UpdateProvider';
 import { loadSettings } from '@/db/settings';
 import { useHaptics } from '@/hooks/useHaptics';
 import { Ionicons } from '@expo/vector-icons';
@@ -28,6 +29,7 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { typography } from '../../theme/typography';
 
 export default function Home() {
+  const { update } = useUpdate();
   const router = useRouter();
   const haptics = useHaptics();
   const { colors } = useTheme();
@@ -64,6 +66,12 @@ export default function Home() {
             <IconButton name="settings-outline" label="Settings" onPress={haptics(() => router.push('/settings'), "medium")} />
           </View>
         </View>
+
+        {update && (
+          <Pressable onPress={() => router.push('/update')}>
+            <Text style={{color: "white"}}>Version {update.version} available. Tap to update</Text>
+          </Pressable>
+        )}
 
         {ctx.budget ? (
           <SafeToSpendHero

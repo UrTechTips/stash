@@ -1,3 +1,4 @@
+import { UpdateProvider } from '@/app-state/UpdateProvider';
 import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
 import { Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fonts/manrope';
 import { useFonts } from 'expo-font';
@@ -49,9 +50,11 @@ function ThemedApp() {
 
   return (
     <ThemeProvider scheme={settings.theme} palette={settings.palette}>
-      <LockGate enabled={settings.appLock}>
-        <Shell />
-      </LockGate>
+      <UpdateProvider autoCheck={settings.automaticUpdates}>
+        <LockGate enabled={settings.appLock}>
+          <Shell />
+        </LockGate>
+      </UpdateProvider>
     </ThemeProvider>
   );
 }
@@ -82,6 +85,7 @@ function Shell() {
           <Stack.Screen name="recurring-edit" />
           <Stack.Screen name="categories" />
           <Stack.Screen name="category-edit" />
+          <Stack.Screen name="update" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
       </Stack>
     </>
