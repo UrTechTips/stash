@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { ScrollView, Text } from 'react-native';
 import { Screen, ScreenHeader } from '../components';
 
+// NEXT: Migrate from notification to a banner in the home page.
+
 export default function Update() {
     const { update } = useLocalSearchParams<{update: string}>(); 
     const updateData: AppUpdate | null = update ? JSON.parse(update) : null;
@@ -31,7 +33,7 @@ export default function Update() {
                     {updateData && (
                         <Text style={{color: 'white'}}>Version: {updateData.version}</Text>
                     )}
-                    <CircularProgressIndicator progress={downloadProgress ?? 0} />
+                    <CircularProgressIndicator progress={downloadProgress ?? 0}  />
                 </Host>
             </ScrollView>
         </Screen>

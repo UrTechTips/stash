@@ -1,26 +1,23 @@
 import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
 import { Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fonts/manrope';
 import { useFonts } from 'expo-font';
-import * as Notifications from 'expo-notifications';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { AppProvider, useQuery } from '../app-state/AppProvider';
 import { useReminderSync } from '../app-state/useReminderSync';
 import { LockGate } from '../components/LockGate';
 import { loadSettings } from '../db/settings';
-import { sendNotificationNow, setupNotificationClickListener, setupNotifications } from '../platform/notifications';
+import { setupNotifications } from '../platform/notifications';
 import { needsOnboarding } from '../services/bootstrap';
-import { checkForUpdate } from '../services/updater';
 import { ThemeProvider, useTheme } from '../theme/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync();
 setupNotifications();
 
 export default function RootLayout() {
-  const router = useRouter();
   const [fontsLoaded, fontError] = useFonts({
     Fraunces_600SemiBold,
     Manrope_500Medium,
@@ -33,29 +30,6 @@ export default function RootLayout() {
   useEffect(() => {
     if (fontsLoaded) SplashScreen.hideAsync();
   }, [fontsLoaded]);
-
-  // Handle notification click (Foreground, Background, & Cold Start)
-  useEffect(() => {
-    const handleNotificationResponse = async (response: Notifications.NotificationResponse) => {
-      const data = response.notification.request.content.data;
-      console.log('Notification tapped with data:', data);
-
-      if (data?.type === 'update' && data?.update) {
-        router.push({'pathname': '/update', 'params': { 'update': JSON.stringify(data.update) }});
-      }
-    };
-
-    const subscription = setupNotificationClickListener(handleNotificationResponse);
-
-    Notifications.getLastNotificationResponseAsync().then((response) => {
-      if (response) {
-        handleNotificationResponse(response);
-      }
-    });
-
-    return () => subscription.remove();
-  }, []);
-
   if (!fontsLoaded) return null;
 
   return (
@@ -70,31 +44,6 @@ export default function RootLayout() {
 function ThemedApp() {
   const { data: settings } = useQuery((db) => loadSettings(db));
   console.log('[boot] settings', settings);
-
-  const hasCheckedUpdates = useRef(false);
-
-  // Check updates inside AppProvider context once automaticUpdates setting is known
-  useEffect(() => {
-    if (settings?.automaticUpdates && !hasCheckedUpdates.current) {
-      hasCheckedUpdates.current = true;
-      const checkUpdate = async () => {
-        try {
-          const update = await checkForUpdate();
-          if (update) {
-            console.log('Update available:', update);
-            await sendNotificationNow(
-              "Update Available", 
-              `Version ${update.version} is available. Tap to update.`, 
-              { type: "update", update }
-            );
-          }
-        } catch (error) {
-          console.error('Error checking for update:', error);
-        }
-      };
-      checkUpdate();
-    }
-  }, [settings?.automaticUpdates]);
 
   if (!settings) return null;
 
