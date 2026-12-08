@@ -70,9 +70,11 @@ export default function Home() {
         </View>
 
         {update && (
-          <Pressable onPress={() => router.push('/update')}>
-            <Text style={{color: "white"}}>Version {update.version} available. Tap to update</Text>
-          </Pressable>
+          <Card style={{ marginHorizontal: 20, marginVertical: 8, backgroundColor: colors.primary }}>
+            <Pressable onPress={() => router.push('/update')}>
+              <Text style={{color: colors.onPrimary}}>Version {update.version} available. Tap to update</Text>
+            </Pressable>
+          </Card>
         )}
 
         {ctx.budget ? (
