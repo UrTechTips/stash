@@ -2,8 +2,10 @@ import { useHaptics } from '@/hooks/useHaptics';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Animated,
+  Easing,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -235,34 +237,89 @@ export function Button({
   kind = 'primary',
   disabled,
   style,
+  progress,
 }: {
   label: string;
   onPress: () => void;
   kind?: ButtonKind;
   disabled?: boolean;
   style?: ViewStyle;
+  progress?: number;
 }) {
   const { colors } = useTheme();
+  const haptics = useHaptics();
+
   const palette = {
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
     secondary: { bg: 'transparent', fg: colors.textPrimary, border: colors.outline },
     danger: { bg: 'transparent', fg: colors.stopText, border: colors.stop },
     ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent' },
   }[kind];
-  const haptics = useHaptics();
+
+  const busy = progress !== undefined;
+  const clamped = Math.min(1, Math.max(0, progress ?? 0));
+
+  const fill = useRef(new Animated.Value(clamped)).current;
+  const [trackWidth, setTrackWidth] = useState(0);
+
+  useEffect(() => {
+    if (!busy) {
+      fill.setValue(0); 
+      return;
+    }
+    Animated.timing(fill, {
+      toValue: clamped,
+      duration: 150,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: false, 
+    }).start();
+  }, [busy, clamped, fill]);
+
+  const onSurface = kind === 'primary' && (disabled || busy);
+  const trackBg = onSurface ? colors.surfaceRaised : palette.bg;
+  const trackFg = onSurface ? (busy ? colors.textPrimary : colors.textDisabled) : palette.fg;
+
+  const fillWidth = fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
+
   return (
     <Pressable
       onPress={haptics(onPress, 'medium')}
-      disabled={disabled}
+      disabled={disabled || busy}
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
+      accessibilityState={{ disabled: !!disabled || busy, busy }}
+      accessibilityValue={busy ? { min: 0, max: 100, now: Math.round(clamped * 100) } : undefined}
       style={[
         styles.button,
-        { backgroundColor: disabled && kind === 'primary' ? colors.surfaceRaised : palette.bg, borderColor: palette.border },
+        { backgroundColor: trackBg, borderColor: palette.border },
         style,
+        { overflow: 'hidden' },
       ]}
     >
-      <Text style={[typography.label, { color: disabled && kind === 'primary' ? colors.textDisabled : palette.fg }]}>{label}</Text>
+      <Text style={[typography.label, { color: trackFg }]}>{label}</Text>
+
+      {busy && (
+        <View
+          pointerEvents="none"
+          style={StyleSheet.absoluteFill}
+          onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
+        >
+          <Animated.View
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: fillWidth,
+              overflow: 'hidden',
+              backgroundColor: colors.primary,
+            }}
+          >
+            <View style={{ width: trackWidth, height: '100%', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={[typography.label, { color: colors.onPrimary }]}>{label}</Text>
+            </View>
+          </Animated.View>
+        </View>
+      )}
     </Pressable>
   );
 }

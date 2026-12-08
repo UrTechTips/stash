@@ -56,6 +56,8 @@ export default function Home() {
   const { ctx, goal, recent } = data;
   const a = ctx.allowance;
 
+  // NEXT: Styling
+
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: barSpace + 80 }}>

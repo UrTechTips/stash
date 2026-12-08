@@ -1,6 +1,7 @@
+import { Button } from '@/components';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useUpdate } from '../app-state/UpdateProvider';
 import { downloadAndInstallUpdate } from '../services/updater';
 import { useTheme } from '../theme/ThemeProvider';
@@ -43,25 +44,24 @@ export default function UpdateScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background, padding: 24, justifyContent: 'center', gap: 16 }}>
       {status === 'checking' && <ActivityIndicator />}
 
-      {status === 'up-to-date' && <Text style={{ color: colors.textSecondary }}>You're on the latest version.</Text>}
+      {status === 'up-to-date' && <Text style={{color: colors.textPrimary, ...styles.headline}}>You're on the latest version.</Text>}
 
-      {status === 'error' && <Text style={{ color: colors.textSecondary }}>Couldn't check for updates. Check your connection and try again.</Text>}
+      {status === 'error' && <Text style={{ color: colors.textPrimary, ...styles.headline }}>Couldn't check for updates. Check your connection and try again.</Text>}
 
       {status === 'available' && update && (
         <>
-          <Text style={{ fontSize: 22, fontWeight: '700' }}>Version {update.version} is available</Text>
-
-          {busy && <Text style={{ color: colors.textSecondary }}>Downloading… {percent}%</Text>}
+          <Text style={{ color: colors.textPrimary, ...styles.headline }}>Version {update.version} is available</Text>
           {phase === 'installing' && (
-            <Text>
+            <Text style={{ color: colors.textSecondary }}>
               Opening the installer. If Android asks, allow installs from Stash, then come back and tap Install again.
             </Text>
           )}
-          {phase === 'error' && <Text style={{ color: colors.textSecondary }}>{error}</Text>}
+          {phase === 'error' && <Text style={{ color: colors.stopText }}>{error}</Text>}
 
-          <Pressable onPress={start} disabled={busy} style={{ opacity: busy ? 0.5 : 1 }}>
+          {/* <Pressable onPress={start} disabled={busy} style={{ opacity: busy ? 0.5 : 1 }}>
             <Text style={{ color: colors.textPrimary }}>{phase === 'error' ? 'Retry' : phase === 'installing' ? 'Install again' : 'Download & install'}</Text>
-          </Pressable>
+          </Pressable> */}
+          <Button label={busy ? `Downloading ${percent}%` : phase === 'error' ? 'Retry' : phase === 'installing' ? 'Install again' : 'Download & install'} onPress={start} disabled={busy} progress={busy ? percent / 100 : undefined} />
         </>
       )}
 
@@ -75,3 +75,11 @@ export default function UpdateScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  headline: {
+    fontSize: 22,
+    fontWeight: '700',
+    textAlign: 'center',
+  }
+})
