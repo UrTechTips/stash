@@ -18,7 +18,7 @@ export default function UpdateScreen() {
 
   useEffect(() => {
     if (status === 'idle') check();
-  }, []);
+  }, [status, check]);
 
   const start = async () => {
     if (!update) return;

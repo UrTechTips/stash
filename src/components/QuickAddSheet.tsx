@@ -127,7 +127,6 @@ export function QuickAddForm({
 }) {
   const { colors } = useTheme();
   const [type, setType] = useState<TxType>(initialType);
-  const [daysAgo, setDaysAgo] = useState(0);
   const [date, setDate] = useState<ISODate>(today);
   const [input, setInput] = useState('');
   const [categoryId, setCategoryId] = useState<number | null>(null);

@@ -10,40 +10,35 @@ export function LockGate({ enabled, children }: { enabled: boolean; children: Re
   const [locked, setLocked] = useState(enabled);
   const [appState, setAppState] = useState(AppState.currentState);
   const prompting = useRef(false);
+  const autoPrompted = useRef(false);
 
   const tryUnlock = useCallback(async () => {
-    if (prompting.current) return false;
+    if (prompting.current) return;
     prompting.current = true;
-    const ok = await unlock();
-    prompting.current = false;
-    if (ok) setLocked(false);
-    return ok;
+    try {
+      if (await unlock()) setLocked(false);
+    } finally {
+      prompting.current = false;
+    }
   }, []);
 
-  // Lock again whenever the app goes to the background.
   useEffect(() => {
     if (!enabled) return;
     const sub = AppState.addEventListener('change', (state) => {
       setAppState(state);
-      if (state === 'background') setLocked(true);
+      if (state === 'background' && !prompting.current) {
+        setLocked(true);
+        autoPrompted.current = false;
+      }
     });
     return () => sub.remove();
   }, [enabled]);
 
   useEffect(() => {
-    if (!enabled || !locked || appState !== 'active') return;
-    let cancelled = false;
-    (async () => {
-      if (prompting.current) return;
-      prompting.current = true;
-      const ok = await unlock();
-      prompting.current = false;
-      if (ok && !cancelled) setLocked(false);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled, locked]);
+    if (!enabled || !locked || appState !== 'active' || autoPrompted.current) return;
+    autoPrompted.current = true;
+    tryUnlock();
+  }, [enabled, locked, appState, tryUnlock]);
 
   if (!enabled || !locked) return <>{children}</>;
   return (

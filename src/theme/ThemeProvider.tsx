@@ -30,7 +30,7 @@ export function ThemeProvider({
   const isDark = scheme === 'system' ? system === 'dark' : scheme === 'dark';
   const value = useMemo<Theme>(
     () => ({ colors: isDark ? DARK_PALETTES[palette] : LIGHT_PALETTES[palette], isDark }),
-    [isDark],
+    [isDark, palette],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -135,7 +135,7 @@ function ReportIssueForm({ today, onSave }: { today: ISODate; onSave: (result: R
                 ]}
             />
             <Pressable
-                onPress={handleSave}
+                onPress={() => haptics(handleSave, "success")}
                 disabled={!canSave}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canSave }}
