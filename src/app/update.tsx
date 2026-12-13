@@ -1,7 +1,7 @@
 import { Button } from '@/components';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useUpdate } from '../app-state/UpdateProvider';
 import { downloadAndInstallUpdate } from '../services/updater';
 import { useTheme } from '../theme/ThemeProvider';
@@ -57,20 +57,16 @@ export default function UpdateScreen() {
             </Text>
           )}
           {phase === 'error' && <Text style={{ color: colors.stopText }}>{error}</Text>}
-
-          {/* <Pressable onPress={start} disabled={busy} style={{ opacity: busy ? 0.5 : 1 }}>
-            <Text style={{ color: colors.textPrimary }}>{phase === 'error' ? 'Retry' : phase === 'installing' ? 'Install again' : 'Download & install'}</Text>
-          </Pressable> */}
           <Button label={busy ? `Downloading ${percent}%` : phase === 'error' ? 'Retry' : phase === 'installing' ? 'Install again' : 'Download & install'} onPress={start} disabled={busy} progress={busy ? percent / 100 : undefined} />
         </>
       )}
 
       {(status === 'up-to-date' || status === 'error') && (
-        <Pressable onPress={check}><Text>Check again</Text></Pressable>
+        <Button label="Check again" onPress={check} disabled={busy} kind="secondary" />
       )}
 
       {!busy && (
-        <Pressable onPress={() => router.back()}><Text>Close</Text></Pressable>
+        <Button label="Close" onPress={() => router.back()} kind="primary" />
       )}
     </View>
   );

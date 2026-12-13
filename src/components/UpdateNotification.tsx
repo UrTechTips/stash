@@ -8,7 +8,7 @@ export function UpdateNotification() {
     const router = useRouter();
     const { colors } = useTheme();
     const { update } = useUpdate();
-    const version = update?.version;
+    const version = update?.version ?? "unknown";
 
     if (!update) {
         return null;
