@@ -1,4 +1,4 @@
-import { useUpdate } from '@/app-state/UpdateProvider';
+import { UpdateNotification } from '@/components/UpdateNotification';
 import { loadSettings } from '@/db/settings';
 import { useHaptics } from '@/hooks/useHaptics';
 import { Ionicons } from '@expo/vector-icons';
@@ -29,7 +29,6 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { typography } from '../../theme/typography';
 
 export default function Home() {
-  const { update } = useUpdate();
   const router = useRouter();
   const haptics = useHaptics();
   const { colors } = useTheme();
@@ -47,8 +46,8 @@ export default function Home() {
         console.log("[boot] data not loaded yet");
         return (
         <Screen>
-          <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: '#000' }}>Loading...</Text>
+          <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ color: colors.textPrimary }}>Loading...</Text>
           </View>
         </Screen>
       );
@@ -69,13 +68,7 @@ export default function Home() {
           </View>
         </View>
 
-        {update && (
-          <Card style={{ marginHorizontal: 20, marginVertical: 8, backgroundColor: colors.primary }}>
-            <Pressable onPress={() => router.push('/update')}>
-              <Text style={{color: colors.onPrimary}}>Version {update.version} available. Tap to update</Text>
-            </Pressable>
-          </Card>
-        )}
+        <UpdateNotification />
 
         {ctx.budget ? (
           <SafeToSpendHero

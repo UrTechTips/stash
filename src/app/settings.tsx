@@ -1,10 +1,11 @@
+import { useUpdate } from '@/app-state/UpdateProvider';
 import { useHaptics } from '@/hooks/useHaptics';
 import { AppUpdate, checkForUpdate, downloadAndInstallUpdate } from '@/services/updater';
 import { darkThemeNames, lightThemeNames } from '@/theme/palettes';
 import * as Application from 'expo-application';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { confirm, useAction } from '../app-state/actions';
 import { useApp, useQuery } from '../app-state/AppProvider';
@@ -41,6 +42,7 @@ const THEMES = [
 // ]
 
 export default function Settings() {
+  const { update: availableUpdate } = useUpdate();
   const systemScheme = useColorScheme();
   const router = useRouter();
   const { db, today } = useApp();
@@ -55,24 +57,12 @@ export default function Settings() {
   const [saving, setSaving] = useState('');
   const [hourly, setHourly] = useState('');
   const [loaded, setLoaded] = useState(false);
-  const [update, setUpdate] = useState<AppUpdate | null>(null);
+  const [update, setUpdate] = useState<AppUpdate | null>(availableUpdate);
   const [theme, setTheme] = useState<AppSettings['theme']>(s ? s.theme : 'system');
   const [updateProgress, setUpdateProgress] = useState<number | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
 
   const COLOR_PALETTES = theme === 'dark' ? darkThemeNames : lightThemeNames;
-
-  useEffect(() => {
-    const checkUpdate = async () => {
-      try {
-        const update = await checkForUpdate();
-        setUpdate(update);
-      } catch (error) {
-        console.error('Error checking for update:', error);
-      }
-    }
-    checkUpdate();
-  }, []);
 
   const handleCheckForUpdate = async () => {
     try {
@@ -85,7 +75,6 @@ export default function Settings() {
     }
   }
 
-  // Fill the form once when the saved data arrives (setting state while rendering is the supported way to do this).
   if (s && !loaded) {
     setIncome(s.incomeEstimate ? minorToInput(s.incomeEstimate) : '');
     setEssentials(s.essentialsEstimate ? minorToInput(s.essentialsEstimate) : '');
