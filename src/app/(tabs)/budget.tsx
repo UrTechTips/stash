@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAction } from '../../app-state/actions';
 import { useApp, useQuery } from '../../app-state/AppProvider';
 import { BudgetRow, CategoryBadge, MoneyField, PaceBar, Screen, SectionHeader, ToggleRow, useFloatingBarSpace } from '../../components';
-import { Button, Card } from '../../components/forms';
+import { Button, Card, sanitizeAmount } from '../../components/forms';
 import { getBudget, setBudget } from '../../db/budgets';
 import { listCategories } from '../../db/categories';
 import { daysInMonth, endOfMonth, monthLabel, monthOf, parseISO, shiftMonth } from '../../engine/dates';
@@ -13,7 +13,6 @@ import { loadContext } from '../../services/context';
 import { budgetedSpend, spendByCategory } from '../../services/reports';
 import { useTheme } from '../../theme/ThemeProvider';
 import { fonts, typography } from '../../theme/typography';
-import { sanitizeAmount } from '../../components/forms';
 
 export default function Budget() {
   const { db, today } = useApp();

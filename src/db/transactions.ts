@@ -159,11 +159,26 @@ export async function getTransaction(db: Db, id: number): Promise<TransactionRow
 export async function listTransactions(db: Db, filter: TxFilter = {}): Promise<TransactionRow[]> {
   const where: string[] = [];
   const params: SqlValue[] = [];
-  if (filter.from) (where.push('t.date >= ?'), params.push(filter.from));
-  if (filter.to) (where.push('t.date <= ?'), params.push(filter.to));
-  if (filter.accountId != null) (where.push('(t.account_id = ? OR t.to_account_id = ?)'), params.push(filter.accountId, filter.accountId));
-  if (filter.categoryId != null) (where.push('t.category_id = ?'), params.push(filter.categoryId));
-  if (filter.type) (where.push('t.type = ?'), params.push(filter.type));
+  if (filter.from) {
+    where.push('t.date >= ?');
+    params.push(filter.from);
+  }
+  if (filter.to) {
+    where.push('t.date <= ?');
+    params.push(filter.to);
+  }
+  if (filter.accountId != null) {
+    where.push('(t.account_id = ? OR t.to_account_id = ?)');
+    params.push(filter.accountId, filter.accountId);
+  }
+  if (filter.categoryId != null) {
+    where.push('t.category_id = ?');
+    params.push(filter.categoryId);
+  }
+  if (filter.type) {
+    where.push('t.type = ?');
+    params.push(filter.type);
+  }
   if (filter.search?.trim()) {
     const q = `%${filter.search.trim().replace(/[%_]/g, (c) => '\\' + c)}%`;
     where.push(`(t.note LIKE ? ESCAPE '\\' OR c.name LIKE ? ESCAPE '\\' OR a.name LIKE ? ESCAPE '\\')`);

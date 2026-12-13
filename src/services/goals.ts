@@ -1,7 +1,7 @@
+import type { Goal } from '../db/types';
 import { evaluateGoal } from '../engine/buyOrWait';
 import { earmarksFromHigherPriority } from '../engine/earmarks';
 import type { Snapshot, Verdict } from '../engine/types';
-import type { Goal } from '../db/types';
 import type { MoneyContext } from './context';
 
 export interface GoalWithVerdict {

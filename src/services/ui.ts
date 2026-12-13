@@ -1,7 +1,7 @@
-import { shortDate } from '../engine/dates';
-import type { Verdict, VerdictCheck as EngineCheck } from '../engine/types';
-import { formatMoney } from '../lib/money';
 import type { VerdictCheck as UiCheck } from '../components/Verdict';
+import { shortDate } from '../engine/dates';
+import type { VerdictCheck as EngineCheck, Verdict } from '../engine/types';
+import { formatMoney } from '../lib/money';
 
 /** Engine checks -> the icon-and-message lines the goal card draws. A failed soft check is a warning, not a stop sign. */
 export function checksToUi(checks: EngineCheck[]): UiCheck[] {

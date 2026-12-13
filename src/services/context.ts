@@ -1,14 +1,14 @@
-import { dailyAllowance } from '../engine/allowance';
-import { addDays, endOfMonth, monthOf, shiftMonth, startOfMonth, type ISODate } from '../engine/dates';
-import type { AllowanceResult, EngineSettings, Snapshot } from '../engine/types';
 import { listAccounts, summarizeAccounts } from '../db/accounts';
 import { getBudget } from '../db/budgets';
+import { listCategories } from '../db/categories';
 import type { Db } from '../db/Db';
 import { allocatedInMonth, listGoals } from '../db/goals';
 import { listRules, occurrencesBetween, type Occurrence } from '../db/recurring';
 import { loadSettings, toEngineSettings, type AppSettings } from '../db/settings';
-import { listCategories } from '../db/categories';
 import type { Account, BudgetView, Goal, Minor } from '../db/types';
+import { dailyAllowance } from '../engine/allowance';
+import { addDays, endOfMonth, monthOf, shiftMonth, startOfMonth, type ISODate } from '../engine/dates';
+import type { AllowanceResult, EngineSettings, Snapshot } from '../engine/types';
 import { budgetedSpend, monthlyTotals, spendByCategory, spendSplit } from './reports';
 
 /** Everything the screens and the engine need to know about the user's money right now. */

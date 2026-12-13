@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { advance, materializeDue, occurrencesBetween, createRule, listRules } from './recurring';
 import { createAccount, getAccount, listAccounts, summarizeAccounts } from './accounts';
 import { getBudget, setBudget } from './budgets';
 import { listCategories } from './categories';
 import { ValidationError, type Db } from './Db';
-import { allocateToGoal, createGoal, getGoal, goalAllocations, listGoals, markGoalBought, dropGoal } from './goals';
+import { earmarkedByAccount } from './earmarks';
+import { allocateToGoal, createGoal, dropGoal, getGoal, goalAllocations, listGoals, markGoalBought } from './goals';
 import { LATEST_VERSION, MIGRATIONS, currentVersion, migrate } from './migrations';
+import { advance, createRule, listRules, materializeDue, occurrencesBetween } from './recurring';
 import { seedIfEmpty } from './seed';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from './settings';
 import { openMemoryDb } from './testing';
 import { addTransaction, deleteTransaction, getTransaction, listTransactions, updateTransaction } from './transactions';
-import { earmarkedByAccount } from './earmarks';
 
 const rupees = (n: number) => n * 100;
 let db: Db;

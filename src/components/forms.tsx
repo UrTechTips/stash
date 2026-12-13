@@ -2,7 +2,7 @@ import { useHaptics } from '@/hooks/useHaptics';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -259,19 +259,19 @@ export function Button({
   const busy = progress !== undefined;
   const clamped = Math.min(1, Math.max(0, progress ?? 0));
 
-  const fill = useRef(new Animated.Value(clamped)).current;
+  const [fill] = useState(() => new Animated.Value(clamped));
   const [trackWidth, setTrackWidth] = useState(0);
 
   useEffect(() => {
     if (!busy) {
-      fill.setValue(0); 
+      fill.setValue(0);
       return;
     }
     Animated.timing(fill, {
       toValue: clamped,
       duration: 150,
       easing: Easing.out(Easing.quad),
-      useNativeDriver: false, 
+      useNativeDriver: false,
     }).start();
   }, [busy, clamped, fill]);
 

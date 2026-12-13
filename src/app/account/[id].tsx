@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Text } from 'react-native';
 import { confirm, useAction } from '../../app-state/actions';
 import { useApp, useQuery } from '../../app-state/AppProvider';

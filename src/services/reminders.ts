@@ -1,9 +1,9 @@
+import type { Db } from '../db/Db';
+import { listRules, occurrencesBetween } from '../db/recurring';
 import { addDays, type ISODate } from '../engine/dates';
 import { formatMoney } from '../lib/money';
 import type { MoneyContext } from './context';
 import { evaluateAll } from './goals';
-import { listRules, occurrencesBetween } from '../db/recurring';
-import type { Db } from '../db/Db';
 
 export interface PlannedReminder {
   /** Stable id, so re-planning replaces instead of duplicating. */

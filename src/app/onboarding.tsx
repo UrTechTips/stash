@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Text } from 'react-native';
 import { useAction } from '../app-state/actions';
 import { useApp } from '../app-state/AppProvider';

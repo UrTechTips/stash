@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useQuery } from '../../app-state/AppProvider';
-import { AmountText, ChoiceChip, DayHeader, EmptyState, Screen, TransactionRow, txRowProps, useFloatingBarSpace } from '../../components';
+import { ChoiceChip, DayHeader, EmptyState, Screen, TransactionRow, txRowProps, useFloatingBarSpace } from '../../components';
 import { listTransactions } from '../../db/transactions';
 import type { TransactionRow as Tx, TxType } from '../../db/types';
 import { addDays, dayLabel, startOfMonth } from '../../engine/dates';

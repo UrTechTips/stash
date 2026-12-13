@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { formatMoney, type Minor } from '../lib/money';
 import { MIN_TOUCH, radius, spacing } from '../theme/layout';

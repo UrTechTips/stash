@@ -1,11 +1,11 @@
-import type { Db } from '../db/Db';
-import { materializeDue } from '../db/recurring';
 import { listAccounts } from '../db/accounts';
+import type { Db } from '../db/Db';
 import { migrate, type MigrateHooks } from '../db/migrations';
+import { materializeDue } from '../db/recurring';
 import { seedIfEmpty } from '../db/seed';
 import { loadSettings } from '../db/settings';
-import { setCurrency } from '../lib/money';
 import type { ISODate } from '../engine/dates';
+import { setCurrency } from '../lib/money';
 
 export interface BootResult {
   /** True until the user has finished setup (no accounts yet). */

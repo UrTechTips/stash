@@ -1,6 +1,6 @@
-import { addDays, endOfMonth, shiftMonth, startOfMonth, type ISODate } from '../engine/dates';
 import type { Db } from '../db/Db';
 import type { Minor } from '../db/types';
+import { addDays, endOfMonth, shiftMonth, startOfMonth, type ISODate } from '../engine/dates';
 import { monthlyTotals, spendByCategory, topPlaces, type CategorySpend, type MonthTotals } from './reports';
 
 export interface Insights {

@@ -44,9 +44,9 @@ export default function UpdateScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background, padding: 24, justifyContent: 'center', gap: 16 }}>
       {status === 'checking' && <ActivityIndicator />}
 
-      {status === 'up-to-date' && <Text style={{color: colors.textPrimary, ...styles.headline}}>You're on the latest version.</Text>}
+      {status === 'up-to-date' && <Text style={{color: colors.textPrimary, ...styles.headline}}>You&apos;re on the latest version.</Text>}
 
-      {status === 'error' && <Text style={{ color: colors.textPrimary, ...styles.headline }}>Couldn't check for updates. Check your connection and try again.</Text>}
+      {status === 'error' && <Text style={{ color: colors.textPrimary, ...styles.headline }}>Couldn&apos;t check for updates. Check your connection and try again.</Text>}
 
       {status === 'available' && update && (
         <>

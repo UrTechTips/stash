@@ -1,7 +1,6 @@
-import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useQuery } from '../app-state/AppProvider';
-import { AmountText, CategoryBars, Card, EmptyState, MonthColumns, Screen, ScreenHeader } from '../components';
+import { AmountText, Card, CategoryBars, EmptyState, MonthColumns, Screen, ScreenHeader } from '../components';
 import { monthLabel } from '../engine/dates';
 import { formatMoney } from '../lib/money';
 import { loadInsights } from '../services/insights';
